@@ -22,6 +22,14 @@ const researchProjects = [
     status: 'current',
   },
   {
+    title: 'Reasoning and Retrieval for Clinical SOAP Note Generation: A Source-Aware Evaluation',
+    image: soapPaperImage,
+    description: 'We compare reasoning and example retrieval across three language models and three clinical datasets. Retrieving examples improved similarity to reference SOAP notes for all three models, while reasoning showed no clear benefit under the same output limit.',
+    journal: 'Journal of Artificial Intelligence and Autonomous Intelligence (2026), 3(1), 491–517',
+    journalLink: 'https://jaiai.org/archive/reasoning-and-retrieval-for-clinical-soap-note-generation-a-source-aware-evaluation',
+    status: 'past',
+  },
+  {
     title: 'Dynamic Framework for Collaborative Learning: Leveraging Advanced LLM with Adaptive Feedback Mechanisms',
     image: collaborativeLearningImage,
     description: (
@@ -43,13 +51,6 @@ const researchProjects = [
     conferenceLink: 'https://ieeexplore.ieee.org/document/11118419',
   },
   {
-    title: 'When Reasoning Hurts: Source-Aware Evaluation of Frontier LLMs for Clinical SOAP Note Generation',
-    image: soapPaperImage,
-    description: 'We evaluate whether reasoning and same-source RAG improve SOAP note generation, and find that stronger reasoning does not automatically lead to better clinical documentation.',
-    paperLink: 'https://doi.org/10.48550/arXiv.2605.24902',
-    status: 'current',
-  },
-  {
     title: 'LEGAL-UQA: A Low-Resource Urdu-English Dataset for Legal Question Answering',
     image: legalUqaImage,
     description: "LEGAL-UQA is a low-resource Urdu-English legal QA dataset built from Pakistan's constitution to support domain-specific NLP research and access to legal information.",
@@ -68,6 +69,9 @@ const researchProjects = [
 
 function ProjectLinks({ project }) {
   const links = [];
+  if (project.journalLink && project.journal) {
+    links.push({ href: project.journalLink, label: `Published in ${project.journal}` });
+  }
   if (project.conferenceLink && project.conference) {
     links.push({
       href: project.conferenceLink,
@@ -76,7 +80,9 @@ function ProjectLinks({ project }) {
         : `Published at IEEE ${project.conference}`,
     });
   }
-  if (project.paperLink) links.push({ href: project.paperLink, label: 'View paper' });
+  if (project.paperLink) {
+    links.push({ href: project.paperLink, label: 'View paper' });
+  }
 
   return (
     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
